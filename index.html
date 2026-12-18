@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enzo's Automotive Service | Website redesign concept</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,700;1,800&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0F75BC;--blue-d:#0A5A92;--red:#E21E26;--red-d:#C2161D;--navy:#0B1B2B;--ink:#16222E;--mist:#EEF4F9;--grey:#D7D6D6;--text:#3E4852;--line:#DCE4EB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;font-family:'PT Sans',Arial,sans-serif;color:var(--text);font-size:17px;line-height:1.65;background:#fff}
+h1,h2,h3,h4{font-family:'Exo 2',Arial,sans-serif;color:var(--ink);margin:0;line-height:1.1;font-weight:800}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1220px;margin:0 auto;padding:0 28px}
+.eyebrow{font:italic 800 13px 'Exo 2',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font:700 16px 'Exo 2',sans-serif;letter-spacing:.02em;text-decoration:none;border-radius:4px;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-d)}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.ic{width:20px;height:20px;flex:none}
+
+.concept-bar{background:#FFF7E8;color:#6B4A12;text-align:center;font:700 13px/1.4 'PT Sans',sans-serif;padding:7px 16px;border-bottom:1px solid #F0DFC0}
+.topbar{background:var(--blue);color:#fff;font-size:15px}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;min-height:42px;padding-top:5px;padding-bottom:5px}
+.topbar a{color:#fff;text-decoration:none}
+.topbar .l{display:flex;gap:22px;flex-wrap:wrap}
+.topbar span{display:inline-flex;align-items:center;gap:7px}
+
+.site-header{background:#fff;position:sticky;top:0;z-index:60;box-shadow:0 3px 18px rgba(11,27,43,.08)}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:94px;position:relative}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand img{height:64px;width:auto}
+.brand em{font:italic 700 16px/1.2 'PT Sans',sans-serif;color:#6A6A6A;max-width:210px;border-left:2px solid var(--line);padding-left:14px}
+.main-nav{display:flex;align-items:center;gap:2px}
+.item{position:relative}
+.top{display:flex;align-items:center;gap:6px;padding:12px 13px;font:700 16px 'Exo 2',sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap}
+.top:hover{color:var(--blue)}
+.sub{position:absolute;left:0;top:100%;min-width:290px;background:#fff;border-top:3px solid var(--red);border-radius:0 0 8px 8px;box-shadow:0 20px 40px rgba(11,27,43,.16);padding:10px;display:none}
+.item:hover .sub,.item:focus-within .sub{display:block}
+.sub a{display:block;padding:10px 12px;border-radius:6px;text-decoration:none;color:var(--text)}
+.sub a b{display:block;font:700 16px 'Exo 2',sans-serif;color:var(--ink)}
+.sub a:hover{background:var(--mist)}
+.main-nav .cta{margin-left:12px;white-space:nowrap}
+.menu-btn{display:none;align-items:center;gap:8px;background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:4px;padding:0 14px;min-height:46px;font:700 15px 'Exo 2',sans-serif;cursor:pointer}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:inline}
+.call-mob{display:none}
+
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,20,34,.95) 0%,rgba(8,20,34,.82) 42%,rgba(8,20,34,.25) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:96px;padding-bottom:110px}
+.hero .eyebrow{color:#FF8A8E}
+.hero h1{color:#fff;font-size:clamp(40px,5vw,66px);font-style:italic;max-width:700px;margin:14px 0 20px;letter-spacing:-.01em}
+.hero h1 span{color:#5DB4F2}
+.hero p.lead{font-size:20px;max-width:560px;color:#D5E1EC}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stripe{position:absolute;right:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,var(--blue) 0 24px,#fff 24px 48px);opacity:.9;z-index:1}
+
+.trust{background:var(--ink);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:28px;padding-bottom:28px}
+.t{display:flex;gap:14px;align-items:center}
+.t .ib{width:48px;height:48px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;color:#5DB4F2;flex:none}
+.t b{display:block;font:700 17px/1.2 'Exo 2',sans-serif}
+.t span{font-size:14px;color:#AFC0D0}
+
+section.pad{padding:92px 0}
+.center-head{max-width:780px;margin:0 auto 48px;text-align:center}
+.center-head h2{font-size:clamp(32px,3.8vw,48px);margin-top:10px}
+.center-head p{margin-top:14px}
+.makes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.make{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .2s,transform .2s}
+.make:hover{box-shadow:0 18px 40px rgba(11,27,43,.12);transform:translateY(-3px)}
+.make img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.make .b{padding:26px;display:flex;flex-direction:column;flex:1}
+.make h3{font-size:26px;font-style:italic}
+.make .sub-h{font:700 13px 'Exo 2',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:4px 0 12px}
+.make ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:8px}
+.make li{display:flex;gap:10px;font-size:15.5px}
+.make li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/10px no-repeat}
+.make a.more{margin-top:auto;font:700 16px 'Exo 2',sans-serif;color:var(--red);text-decoration:none}
+
+.why{background:var(--mist)}
+.why .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 18px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.f{background:#fff;border-radius:10px;padding:20px;border-left:4px solid var(--blue)}
+.f b{display:block;font:700 17px 'Exo 2',sans-serif;color:var(--ink);margin-bottom:4px}
+.f span{font-size:15px}
+.why .ph{position:relative}
+.why .ph img{border-radius:10px;width:100%;aspect-ratio:4/3.3;object-fit:cover}
+.why .badge{position:absolute;left:-22px;bottom:26px;background:var(--red);color:#fff;border-radius:8px;padding:16px 20px;box-shadow:0 14px 30px rgba(0,0,0,.25);font:700 15px/1.3 'Exo 2',sans-serif}
+.why .badge b{display:block;font-size:30px;font-style:italic}
+
+.history .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.history h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 18px}
+.history .intro p+p{margin-top:14px}
+.timeline{list-style:none;margin:0;padding:0 0 0 28px;border-left:3px solid var(--line);display:grid;gap:22px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-37px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.timeline li.hl::before{background:var(--red);border-color:var(--red)}
+.timeline b{display:block;font:italic 800 22px 'Exo 2',sans-serif;color:var(--blue)}
+.timeline li.hl b{color:var(--red)}
+
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:12px}
+.gallery img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.gallery .w{grid-column:span 2}
+
+.book{background:var(--navy);color:#C9D6E3}
+.book h2,.book h3{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.step{border:1px solid #243A50;border-radius:10px;padding:28px;background:rgba(255,255,255,.03)}
+.step .n{font:italic 800 40px 'Exo 2',sans-serif;color:var(--blue);line-height:1}
+.step h3{font-size:22px;margin:12px 0 8px}
+.step a{color:#fff;font-weight:700}
+
+.area{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.area span{padding:9px 16px;border-radius:40px;background:var(--mist);font-weight:700;font-size:15px;color:var(--ink)}
+
+.visit .card{display:grid;grid-template-columns:1fr 1.1fr;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(11,27,43,.12)}
+.visit .info{padding:46px;background:#fff}
+.visit h2{font-size:clamp(30px,3.2vw,42px);margin:10px 0 24px}
+.visit dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:14px 18px}
+.visit dt{font:700 13px 'Exo 2',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:3px}
+.visit dd{margin:0}
+.visit dd a{color:var(--ink);font-weight:700}
+.visit .ph{position:relative;min-height:340px}
+.visit .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visit .ph div{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(11,27,43,.88);color:#fff;border-radius:8px;padding:16px 18px;font-size:15px}
+.visit .ph b{font:700 17px 'Exo 2',sans-serif}
+
+footer{background:#081422;color:#9FB0C2;padding:64px 0 26px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+footer h3{color:#fff;font:700 14px 'Exo 2',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+footer a{color:#fff;text-decoration:none}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+footer .flogo{background:#fff;border-radius:8px;padding:10px 14px;display:inline-block;margin-bottom:14px}
+footer .flogo img{height:56px;width:auto}
+footer .legal{border-top:1px solid #1D2E41;margin-top:42px;padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+
+@media (max-width:1120px){
+ .main-nav{display:none;position:absolute;left:-28px;right:-28px;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:6px 28px 24px;box-shadow:0 18px 30px rgba(11,27,43,.15)}
+ .main-nav.open{display:flex}
+ .top{width:100%;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line)}
+ .sub{position:static;box-shadow:none;border-top:0;padding:4px 0 10px;display:none;min-width:0}
+ .item:hover .sub{display:none}
+ .item.open .sub,.item:focus-within .sub{display:block}
+ .item.open .top svg{transform:rotate(180deg)}
+ .main-nav .cta{margin:18px 0 0}
+ .menu-btn{display:inline-flex}
+ .hdr-r{display:flex;gap:10px;align-items:center}
+ .call-mob{display:inline-flex;min-height:46px;padding:0 16px}
+ .trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .makes{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+ .why .grid,.history .grid,.visit .card{grid-template-columns:1fr}
+ .why .badge{left:14px}
+ .steps{grid-template-columns:1fr}
+ .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+ footer .cols{grid-template-columns:1fr 1fr}
+ section.pad{padding:72px 0}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}
+ .main-nav{left:-18px;right:-18px;padding:6px 18px 24px}
+ .hdr{min-height:76px;gap:10px}
+ .brand img{height:46px}
+ .brand em{display:none}
+ .call-mob span{display:none}
+ .call-mob{padding:0 13px}
+ .menu-btn span{display:none}
+ .menu-btn{padding:0 11px}
+ .topbar .wrap{justify-content:center;font-size:14px}
+ .topbar .hide-s{display:none}
+ .hero .wrap{padding-top:60px;padding-bottom:70px}
+ .stripe{width:8px}
+ .trust .wrap,.makes,.feat,footer .cols{grid-template-columns:1fr}
+ .visit .info{padding:28px 22px}
+ .visit dl{grid-template-columns:1fr;gap:2px}
+ .visit dd{margin-bottom:12px}
+ .cb-long{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="concept-bar">Website redesign concept by Mayowa Adejayan<span class="cb-long">, not the official site</span>. Visit <a href="https://enzosautomotive.com/">enzosautomotive.com</a></div>
+
+<div class="topbar"><div class="wrap">
+<div class="l"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon-Fri 7:00am-4:00pm</span><span class="hide-s"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>2007 Airport Ind Pk. Dr., Marietta, GA</span></div>
+<span class="hide-s"><a href="https://www.facebook.com/Enzos-Automotive-Service-117477538314169">Follow us on Facebook</a></span>
+</div></div>
+
+<header class="site-header">
+<div class="wrap hdr">
+<a href="#" class="brand"><img src="images/logo.jpg" alt="Enzo's Automotive" width="867" height="360"><em>Your Dealer Alternative since 1979</em></a>
+<nav id="main-nav" class="main-nav" aria-label="Main">
+<div class="item"><a class="top" href="#history">Our History</a></div>
+<div class="item"><button class="top" type="button">Our Services <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+<div class="sub"><a href="https://enzosautomotive.com/jaguar-and-land-rover-services-repair/"><b>Jaguar &amp; Land Rover</b>Service, maintenance &amp; repair</a><a href="https://enzosautomotive.com/ferrari-and-maserati-services-repair/"><b>Ferrari &amp; Maserati</b>Exotic car service &amp; repair</a></div></div>
+<div class="item"><a class="top" href="#gallery">Gallery</a></div>
+<div class="item"><a class="top" href="https://enzosautomotive.com/resources/">Resources</a></div>
+<div class="item"><a class="top" href="#visit">Contact</a></div>
+<a class="btn btn-red cta" href="tel:+17709560207"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>(770) 956-0207</a>
+</nav>
+<div class="hdr-r">
+<a class="btn btn-red call-mob" href="tel:+17709560207" aria-label="Call (770) 956-0207"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<img src="images/shop-front.jpg" alt="A Ferrari, Jaguar, Maserati and Land Rover parked outside Enzo's Automotive in Marietta">
+<span class="stripe" aria-hidden="true"></span>
+<div class="wrap">
+<p class="eyebrow">Marietta · Metro Atlanta · Since 1979</p>
+<h1><span>Jaguar, Land Rover, Ferrari</span> &amp; Maserati service, without the dealer prices.</h1>
+<p class="lead">Dealer-level diagnostics, OE parts and an ASE Master Tech with 20+ years of experience. Minutes off I-75, next to Dobbins Air Force Base.</p>
+<div class="actions"><a class="btn btn-red" href="tel:+17709560207"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call to Book: (770) 956-0207</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=2007+Airport+Industrial+Park+Dr+Marietta+GA+30060">Get Directions</a></div>
+</div>
+</section>
+
+<div class="trust"><div class="wrap">
+<div class="t"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 21l5-3 5 3-1.5-8.5"/></svg></span><div><b>ASE Master Tech</b><span>20+ years of experience</span></div></div>
+<div class="t"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>12 mo / 12K mile</b><span>Warranty on all repairs</span></div></div>
+<div class="t"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4M7 11h2l1.5-3 3 6 1.5-3h2"/></svg></span><div><b>Dealer-level diagnostics</b><span>Autologic &amp; Leonardo equipment</span></div></div>
+<div class="t"><span class="ib"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span><div><b>Best Exotic Car Repair</b><span>Atlanta Magazine, 1989</span></div></div>
+</div></div>
+
+<section class="pad" id="services">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">What we service</p><h2>Specialists in the cars you love</h2><p>From oil changes to engine replacement, we handle any problem big or small, to original factory specifications.</p></div>
+<div class="makes">
+<article class="make"><img src="images/jaguar-xk.jpg" alt="Black Jaguar XK convertible at Enzo's"><div class="b"><h3>Jaguar</h3><p class="sub-h">Jaguar repairs Atlanta</p><p>Our highly trained technicians are steeped in Jaguar tradition. Factory diagnostic and repair tools pinpoint problem areas to meet original factory specifications.</p><ul><li>Factory scheduled maintenance &amp; oil changes</li><li>Computer programming and re-flashing</li><li>Customer satisfaction guaranteed</li></ul><a class="more" href="https://enzosautomotive.com/jaguar-and-land-rover-services-repair/">Jaguar service →</a></div></article>
+<article class="make"><img src="images/land-rover.jpg" alt="Black Land Rover outside the shop"><div class="b"><h3>Land Rover</h3><p class="sub-h">Land Rover repairs</p><p>As your cherished motorcar accumulates the miles, it may need extra loving care to meet the factory’s exacting standards and keep it running smooth.</p><ul><li>Autologic dealer-level diagnostic equipment</li><li>Knowledgeable and friendly staff</li><li>High quality repair without dealer high prices</li></ul><a class="more" href="https://enzosautomotive.com/jaguar-and-land-rover-services-repair/">Land Rover service →</a></div></article>
+<article class="make"><img src="images/ferrari-458-yellow.jpg" alt="Yellow Ferrari 458 at Enzo's"><div class="b"><h3>Ferrari &amp; Maserati</h3><p class="sub-h">Exotic repairs Marietta</p><p>Enzo’s has been Atlanta’s place for exotic car repair since 1979. Your dealer alternative to super expensive dealership repair.</p><ul><li>Leonardo diagnostic equipment for dealer-level service</li><li>OE parts used</li><li>Large savings over dealer prices</li></ul><a class="more" href="https://enzosautomotive.com/ferrari-and-maserati-services-repair/">Ferrari &amp; Maserati service →</a></div></article>
+</div>
+</div>
+</section>
+
+<section class="pad why" id="why">
+<div class="wrap grid">
+<div class="ph"><img src="images/ferrari-f430-engine.jpg" alt="Ferrari F430 Spider engine bay"><div class="badge"><b>Since 1979</b>Atlanta’s place for luxury car repair</div></div>
+<div>
+<p class="eyebrow">Why Enzo’s</p>
+<h2>Dealer-level care. Independent-shop prices.</h2>
+<p>Enzo’s Automotive has experienced, certified mechanics, exceptional customer service and the right tools for the job. People across metro Atlanta have trusted us with their fine automobiles for decades.</p>
+<div class="feat">
+<div class="f"><b>Factory tools</b><span>Autologic and Leonardo dealer-level diagnostics.</span></div>
+<div class="f"><b>OE parts</b><span>Original equipment parts on Ferrari and Maserati.</span></div>
+<div class="f"><b>Real warranty</b><span>12 month / 12K mile warranty on all repairs.</span></div>
+<div class="f"><b>Big savings</b><span>Large savings compared with dealership prices.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="pad history" id="history">
+<div class="wrap grid">
+<div class="intro">
+<p class="eyebrow">Our history</p>
+<h2>From borrowed tools to an Atlanta mainstay</h2>
+<p>In 1978, Italian-born Enzo Abbondanza and his wife left Ohio with limited funds and the idea of starting a car repair shop. He opened a small shop in Roswell on a landlord’s good faith and borrowed tools, and soon had a following.</p>
+<p>A lot has changed since then, but our commitment to your satisfaction and our integrity has not.</p>
+<div style="margin-top:26px"><a class="btn btn-blue" href="https://enzosautomotive.com/our-history/">Read the Full Story</a></div>
+</div>
+<ol class="timeline">
+<li class="hl"><b>1978</b>A small repair shop opens in Roswell.</li>
+<li><b>1981</b>A move to a larger building in Sandy Springs with six expert technicians.</li>
+<li><b>1986</b>Grey-market conversion lab brings European cars to US specs.</li>
+<li class="hl"><b>1989</b>New Jaguar shop in Marietta, named Atlanta Magazine’s Best Exotic Car Repair.</li>
+<li><b>2001</b>Land Rover repair added.</li>
+<li><b>2012</b>Maserati and Ferrari service added.</li>
+<li class="hl"><b>Today</b>Still Atlanta’s dealer alternative for luxury and exotic cars.</li>
+</ol>
+</div>
+</section>
+
+<section class="pad" id="gallery" style="padding-top:0">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">From our shop</p><h2>Recently in for service</h2></div>
+<div class="gallery">
+<img class="w" src="images/ferrari-california.jpg" alt="Red Ferrari California">
+<img src="images/jaguar-xjs-bond.jpg" alt="Red Jaguar XJS with BOND 007 plate">
+<img src="images/ferrari-interior.jpg" alt="Ferrari red leather interior">
+<img src="images/maserati-quattroporte.jpg" alt="Blue Maserati Quattroporte">
+<img src="images/ferrari-458-white.jpg" alt="White Ferrari 458 in the service bay">
+<img class="w" src="images/jaguar-xj.jpg" alt="Black Jaguar XJ">
+</div>
+<div style="text-align:center;margin-top:28px"><a class="btn btn-blue" href="https://enzosautomotive.com/gallery/">View Full Gallery</a></div>
+</div>
+</section>
+
+<section class="pad book" id="book">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow" style="color:#FF8A8E">Booking is easy</p><h2>Get your car in</h2></div>
+<div class="steps">
+<div class="step"><span class="n">01</span><h3>Call us</h3><p>Ring <a href="tel:+17709560207">(770) 956-0207</a>, Monday to Friday, 7am-4pm, to schedule an appointment or ask a question.</p></div>
+<div class="step"><span class="n">02</span><h3>Drop it off</h3><p>Bring it to 2007 Airport Ind Pk. Dr. After hours? Use our night drop mailbox by the shop door. Envelopes and pens are inside.</p></div>
+<div class="step"><span class="n">03</span><h3>We’ll be in touch</h3><p>Write your name and telephone number on the envelope or the form, and we will contact you.</p></div>
+</div>
+</div>
+</section>
+
+<section class="pad" id="area">
+<div class="wrap">
+<div class="center-head"><p class="eyebrow">Service area</p><h2>Serving the greater metro Atlanta area</h2></div>
+<div class="area"><span>Marietta</span><span>Smyrna</span><span>Vinings</span><span>Acworth</span><span>Woodstock</span><span>Canton</span><span>Roswell</span><span>Sandy Springs</span><span>Kennesaw</span><span>Hiram</span><span>Douglasville</span><span>Cartersville</span><span>Powder Springs</span><span>Buckhead</span></div>
+</div>
+</section>
+
+<section class="pad visit" id="visit" style="padding-top:0">
+<div class="wrap">
+<div class="card">
+<div class="info">
+<p class="eyebrow">Visit us</p>
+<h2>Enzo’s Automotive Service</h2>
+<dl>
+<dt>Address</dt><dd>2007 Airport Ind Pk. Dr.<br>Marietta, GA 30060<br><a href="https://www.google.com/maps/search/?api=1&amp;query=2007+Airport+Industrial+Park+Dr+Marietta+GA+30060">Get directions →</a></dd>
+<dt>Hours</dt><dd>Monday-Friday, 7:00am-4:00pm<br><small>Night drop available</small></dd>
+<dt>Phone</dt><dd><a href="tel:+17709560207">(770) 956-0207</a></dd>
+<dt>Fax</dt><dd>(770) 956-0208</dd>
+</dl>
+<div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-red" href="tel:+17709560207">Call to Book</a><a class="btn btn-blue" href="https://enzosautomotive.com/contact-us/">Send a Message</a></div>
+</div>
+<div class="ph"><img src="images/shop-front.jpg" alt="Enzo's Automotive shop in Marietta"><div><b>Easy to find</b><br>Minutes off I-75, next to Dobbins Air Force Base.</div></div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><div class="flogo"><img src="images/logo.jpg" alt="Enzo's Automotive" width="867" height="360"></div><p>Metro Atlanta’s dealer alternative for Jaguar, Land Rover, Ferrari and Maserati since 1979.</p></div>
+<div><h3>Services</h3><ul><li><a href="https://enzosautomotive.com/jaguar-and-land-rover-services-repair/">Jaguar Repair</a></li><li><a href="https://enzosautomotive.com/jaguar-and-land-rover-services-repair/">Land Rover Repair</a></li><li><a href="https://enzosautomotive.com/ferrari-and-maserati-services-repair/">Ferrari Repair</a></li><li><a href="https://enzosautomotive.com/ferrari-and-maserati-services-repair/">Maserati Repair</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="https://enzosautomotive.com/our-history/">Our History</a></li><li><a href="https://enzosautomotive.com/gallery/">Gallery</a></li><li><a href="https://enzosautomotive.com/resources/">Resources</a></li><li><a href="https://www.facebook.com/Enzos-Automotive-Service-117477538314169">Facebook</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="tel:+17709560207">(770) 956-0207</a></li><li>Fax (770) 956-0208</li><li>2007 Airport Ind Pk. Dr.<br>Marietta, GA 30060</li><li>Mon-Fri 7am-4pm</li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Enzo’s Automotive Service. All Rights Reserved.</span><span>Concept redesign by Mayowa Adejayan</span></div>
+</div>
+</footer>
+
+<script>
+(function(){
+var b=document.querySelector('.menu-btn'),n=document.getElementById('main-nav');
+function set(o){b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');n.classList.toggle('open',o);}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true');});
+n.querySelectorAll('button.top').forEach(function(t){t.addEventListener('click',function(){var it=t.parentNode,o=!it.classList.contains('open');it.classList.toggle('open',o);t.setAttribute('aria-expanded',o);});});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body>
+</html>
